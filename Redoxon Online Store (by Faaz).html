@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redoxon Online Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>REDOXON ONLINE STORE</h1>
+</header>
+
+<div class="container">
+
+    <!-- PRODUK (contoh 1, lainnya sama pola nya) -->
+    <div class="card">
+        <img src="faaz(1).jpeg">
+        <h3>FAAZ CLEANER SLOWMO</h3>
+        <p>Masuk kamar mandi, rasanya kayak masuk hotel bintang lima (minimal bintang dua lah), Kerja pelan(SLOWMO) tapi pasti, kerak lama langsung minta ampun, Hanya 3 juta untuk 3 tahun hasilnya, gakpp slow mo asalkan selamar.</p>
+        <div class="price" data-price="199000">Rp 3.000.000</div>
+        <button onclick="beli('FAAZ CLEANER SLOWMO',199000)">Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="IRFUN.jpeg">
+        <h3>PRB 150 R</h3>
+        <p>Dengan tenaga yang mantap dan tarikan halus, naik motor ini serasa angin Siantar mendorong dari belakang sampai pemandangan Danau Toba terasa makin dekat..</p>
+        <div class="price" data-price="350000">Rp 5.000</div>
+        <button onclick="beli('PRB 150 I',350000)">Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="koko lbs.jpeg">
+        <h3>BAJU KOKO</h3>
+        <p>Pakaian Koko + Sorban (bonus emote oke), Koko Ganteng Mode Aktif
+Sekali pakai langsung naik level dari makmum biasa jadi calon imam tetap buat Arasydu..</p>
+        <div class="price" data-price="17000">Rp 17.000</div>
+        <button onclick="beli('BAJU KOKO',275000)">Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="sign board alep.jpeg">
+        <h3>SIGN BOARD Happy Bithday</h3>
+        <p>Pasang Sekali, Aura Pesta Ultah Naik 200%
+Saking hebohnya, yang lewat depan rumah bisa tahu ada yang nambah umur… walaupun umurnya tetap dirahasiakan, balon aja sampe minder, walau ga ulang tahun langsung dipaksa ulang tahun, dan cocok untuk prepare umroh😭.</p>
+        <div class="price" data-price="420000">Rp 420.000</div>
+        <button onclick="beli('Sepatu Sneakers',420000)">Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="pakcik.jpeg">
+        <h3>KACAMATA STYLISH</h3>
+        <p>“Pakai Ini, Jalan Kaki Berasa Slow Motion!”
+Angin lewat kayak efek video klip,
+tinggal soundtrack aja yang kurang, Tapi angin pun troma kenak franco faaz.</p>
+        <div class="price" data-price="150000">Rp 150.000</div>
+        <button onclick="beli('Dompet Kulit',150000)">Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="fitra zz.jpeg">
+        <h3>PIAS KACANG FITRA</h3>
+        <p>“Pias Kacang Fitra: Lebih Konsisten dari Janji Mantan.”
+Renyahnya nyata, bukan PHP.</p>
+        <div class="price" data-price="299000">Rp 13.000</div>
+        <button onclick="beli('Pias Kacang Fitra',299000)">Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="fatir frozen food.jpeg">
+        <h3>FATIR FROZEN FOED</h3>
+        <p>Terbuat dari kulit sunat bangsa LBS.</p>
+        <div class="price" data-price="95000">Rp 95.000</div>
+        <button onclick="beli('Topi Casual',95000)">Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="amo.jpeg">
+        <h3>SPREI TEMPAT TIDUR MANCHESTER UNITED</h3>
+        <p>“Sprei MU: Bangun Tidur Langsung Nyanyi Glory Glory!”
+Walau alarm bunyinya bukan gol menit 90, Tidur Pakai Sprei MU, Bangun-Bangun Auto Optimis
+Walau klasemen kadang bikin tarik selimut lagi.</p>
+        <div class="price" data-price="250000">Rp 70.000</div>
+        <button onclick="beli('SPREI TEMPAT TIDUR MU',250000)">Beli</button>
+    </div>
+
+</div>
+
+<!-- MODAL CHECKOUT -->
+<div id="checkout" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="tutup()">X</span>
+        <h2>Checkout</h2>
+
+        <p id="produkDipilih"></p>
+
+        <div class="jumlah">
+            <button onclick="kurang()">-</button>
+            <span id="qty">1</span>
+            <button onclick="tambah()">+</button>
+        </div>
+
+        <p>Total: <strong id="totalHarga"></strong></p>
+
+        <input type="text" id="nama" placeholder="Nama Lengkap">
+        <input type="text" id="alamat" placeholder="Alamat">
+        <input type="tel" id="hp" placeholder="No HP">
+
+        <button onclick="kirimWA()">Kirim ke WhatsApp</button>
+    </div>
+</div>
+
+<script>
+let harga = 0;
+let qty = 1;
+let produk = "";
+
+function beli(nama,h){
+    produk = nama;
+    harga = h;
+    qty = 1;
+    document.getElementById("checkout").style.display="flex";
+    document.getElementById("produkDipilih").innerText="Produk: "+nama;
+    updateTotal();
+}
+
+function tambah(){
+    qty++;
+    updateTotal();
+}
+
+function kurang(){
+    if(qty>1){
+        qty--;
+        updateTotal();
+    }
+}
+
+function updateTotal(){
+    document.getElementById("qty").innerText=qty;
+    document.getElementById("totalHarga").innerText=
+        "Rp " + (harga*qty).toLocaleString("id-ID");
+}
+
+function kirimWA(){
+    let nama=document.getElementById("nama").value;
+    let alamat=document.getElementById("alamat").value;
+    let hp=document.getElementById("hp").value;
+    let total=harga*qty;
+
+    let pesan=`Halo, saya ingin memesan:
+Produk: ${produk}
+Jumlah: ${qty}
+Total: Rp ${total.toLocaleString("id-ID")}
+Nama: ${nama}
+Alamat: ${alamat}
+No HP: ${hp}`;
+
+    let url="https://wa.me/6281375089904?text="+encodeURIComponent(pesan);
+    window.open(url,"_blank");
+}
+
+function tutup(){
+    document.getElementById("checkout").style.display="none";
+}
+
+window.onclick=function(e){
+    if(e.target==document.getElementById("checkout")){
+        tutup();
+    }
+}
+</script>
+
+</body>
+</html>
